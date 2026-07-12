@@ -1,0 +1,184 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   NOKTURN — Dark-Glam / Grunge Fashion Design System
+   Near-black + off-white base with a blood-red moody accent.
+   Bold condensed display for headlines, clean grotesk for body,
+   mono for micro-labels, counts and bracketed tokens.
+   ============================================================ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-bone: var(--bone);
+  --color-blood: var(--blood);
+  --color-blood-glow: var(--blood-glow);
+  --color-hairline: var(--hairline);
+
+  --font-display: "Anton", "Bebas Neue", Impact, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Core palette */
+  --ink: oklch(0.13 0.008 285);          /* near-black */
+  --bone: oklch(0.955 0.008 90);         /* off-white / paper */
+  --blood: oklch(0.48 0.19 25);          /* blood red accent */
+  --blood-glow: oklch(0.62 0.22 25);
+  --hairline: oklch(1 0 0 / 10%);
+
+  /* Shadcn tokens mapped onto dark-first palette */
+  --background: var(--ink);
+  --foreground: var(--bone);
+  --card: oklch(0.16 0.008 285);
+  --card-foreground: var(--bone);
+  --popover: oklch(0.16 0.008 285);
+  --popover-foreground: var(--bone);
+  --primary: var(--bone);
+  --primary-foreground: var(--ink);
+  --secondary: oklch(0.22 0.008 285);
+  --secondary-foreground: var(--bone);
+  --muted: oklch(0.2 0.008 285);
+  --muted-foreground: oklch(0.7 0.01 90);
+  --accent: var(--blood);
+  --accent-foreground: var(--bone);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: var(--bone);
+  --border: var(--hairline);
+  --input: var(--hairline);
+  --ring: var(--blood);
+}
+
+.dark {
+  --background: var(--ink);
+  --foreground: var(--bone);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--blood);
+    color: var(--bone);
+  }
+}
+
+/* -------- Utilities -------- */
+
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+@utility font-mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility bracket-cta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid var(--bone);
+  color: var(--bone);
+  background: transparent;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+@utility bracket-cta-solid {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid var(--bone);
+  background: var(--bone);
+  color: var(--ink);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+@utility grain-overlay {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/></svg>");
+  }
+}
+
+@utility marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes ticker-fade {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
